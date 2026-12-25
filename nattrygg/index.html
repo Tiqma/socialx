@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nättrygg – Din guide till säkerhet på nätet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f9f6;color:#152f2b;font:16px/1.5 system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #e3e7e2}
+nav,main{width:min(1140px,91%);margin:auto}
+nav,button,.row,.logo,.meta,.line,footer{display:flex;align-items:center;gap:10px}
+nav{height:80px;gap:34px}
+.logo{margin-right:auto;font-size:25px;font-weight:780;letter-spacing:-1px}
+svg{width:21px;height:21px;flex:none}
+.logo svg{width:36px;height:40px}
+button,select{cursor:pointer;background:none;border:none;color:inherit;font:inherit;font-weight:600;font-size:15px;padding:10px 0}
+button:hover,a{color:#087356}
+nav button{height:100%;color:#52605d}
+nav .active{box-shadow:inset 0 -3px #137559;color:#12654e}
+.sos{color:#963e34;background:#fff2ed;border-radius:30px;height:auto;padding:10px 17px}
+main{padding:32px 0}
+.hero{position:relative;background:#e1f1e8;border-radius:24px;overflow:hidden;padding:44px 5%;isolation:isolate}
+.art{position:absolute;height:100%;width:64%;right:0;bottom:0;z-index:-1}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(38px,4.2vw,58px);letter-spacing:-.05em;line-height:1.08;max-width:530px;font-weight:750}
+p{color:#50635e}
+.hero p{margin:17px 0 25px;max-width:420px;font-size:18px}
+.primary{color:white;background:#12634e;border-radius:12px;padding:14px 22px;gap:18px}
+.primary:hover{background:#094838;color:white}
+.row,footer{justify-content:space-between}
+.progress{background:white;border:1px solid #dde5df;border-radius:17px;padding:20px 26px;margin:20px 0 36px}
+.track{height:9px;border-radius:10px;background:#e9efeb;margin-top:14px;overflow:hidden}
+.track div{height:100%;background:#198463}
+small,.meta,footer{font-size:14px;color:#60716c}
+h2{font-size:28px;letter-spacing:-1px}
+select{border:1px solid #d5dfd9;padding:9px 14px;background:white;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:19px 0 36px}
+.card{background:white;border:1px solid #dee5df;border-radius:18px;text-align:left;display:block;padding:24px;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:#8bb3a4;box-shadow:0 6px 13px #1647340a}
+.icon{display:grid;place-items:center;height:50px;width:50px;border-radius:15px}
+.icon svg{width:27px;height:27px}
+h3{font-size:21px;letter-spacing:-.6px;margin:17px 0 6px}
+.card p{font-weight:400;min-height:3em}
+.meta{margin-top:20px;font-weight:500;gap:7px}
+.meta svg{width:16px}
+.meta b{margin-left:auto;color:#16634e}
+footer{padding:20px 0;border-top:1px solid #dae2dc;flex-wrap:wrap}
+dialog{border:none;border-radius:22px;width:min(600px,94%);padding:30px;color:inherit;max-height:90dvh}
+dialog::backdrop{background:#092a2580}
+dialog p{margin:10px 0 20px}
+label,details,.answer{display:block;border:1px solid #dae4de;padding:15px;margin:12px 0;border-radius:12px;cursor:pointer}
+label{display:flex;gap:13px}
+label:has(:checked){background:#edf8f1}
+input{accent-color:#13634d;width:19px;height:19px;flex:none;margin:3px 0}
+label small{display:block;margin-top:5px}
+summary{font-weight:650}
+details p{margin-bottom:0}
+.answer{width:100%;text-align:left}
+.answer:disabled{cursor:auto;color:#50635e}
+.answer.good{background:#d7f5e1}
+.answer.bad{background:#ffe5de}
+#close{padding:8px;font-size:26px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero p{max-width:49%}nav{gap:20px}.art{width:57%}}
+@media(max-width:690px){nav{height:auto;flex-wrap:wrap;gap:0;justify-content:space-between;padding-top:12px}nav button{font-size:14px;padding:14px 0}.logo{width:55%;font-size:22px}.sos{order:-1;padding:8px 12px}.logo{order:-2;margin:0}.hero{padding:28px 22px 175px}.hero p{max-width:100%;font-size:16px;margin:12px 0 18px}.art{width:100%;height:195px;mask-image:linear-gradient(transparent,#000 30%)}main{padding-top:18px}.grid{grid-template-columns:1fr}.progress{padding:16px;margin-bottom:24px}.progress .row{flex-wrap:wrap;gap:3px}h2{font-size:22px}select{font-size:14px;padding:8px}.card p{min-height:0}dialog{padding:18px}}
+</style>
+<header><nav>
+<div class="logo"><svg viewBox="0 0 36 40"><path fill="#14694f" d="M18 1Q25 6 34 7V18Q34 31 18 39Q2 31 2 18V7Q10 6 18 1"/><path stroke="white" fill="none" stroke-width="3" stroke-linecap="round" d="m11 19 5 5 10-11"/></svg>Nättrygg</div>
+<button class="active" onclick="scrollTo(0,0)">Översikt</button>
+<button onclick="checklist()">Min checklista</button>
+<button onclick="quiz(0,0)">Kunskapstest</button>
+<button class="sos" onclick="help()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v8m0 2v2"/></svg>Akut hjälp</button>
+</nav></header>
+<main>
+<section class="hero">
+<svg class="art" viewBox="0 0 700 350" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b4dfd9"/><stop offset=".65" stop-color="#fff3cd"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#e1f1e8"/><stop offset=".4" stop-color="#e1f1e8" stop-opacity="0"/></linearGradient>
+<path id="pine" d="M0 0l-7 22 4-2-9 19 6-2-11 20 9-3-13 22h42L8 54l9 3L6 37l6 2-9-19 4 2z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h700v350H0z"/>
+<circle cx="426" cy="122" r="66" fill="#ffdc91"/>
+<path fill="#fff9df" opacity=".8" d="M200 86q27-13 54-9 18-21 49-6 28-3 44 15zm320-20q28-10 48-7 25-24 50-7 24-2 42 14z"/>
+<path fill="#9ac8b9" d="M0 190L150 129 211 150 274 113 368 171 418 162 457 182 630 98 700 92V240H0"/>
+<path fill="#6ba99f" d="M0 139L96 106 207 174 273 158 345 196 389 208 504 193 632 148 700 125V245H0"/>
+<path fill="#8ecbc2" d="M0 211H700V350H0z"/>
+<path fill="#ffedbc" d="M350 213h141l-96 6 64 4-97 5 85 5-49 5 76 5-100 5 44 6-81-4 49-9-31-5 38-5-69-5 86-6z"/>
+<path stroke="#d4eee1" stroke-width="3" stroke-linecap="round" d="M242 252h67m-20 27h71m-19 26h54m-22-39h64m-153-37h32"/>
+<path fill="#387e72" d="M0 180Q169 165 236 209L332 217 0 237M700 147L604 180 476 206 435 226H700"/>
+<g transform="translate(536 87)">
+<path fill="#fff8df" d="M-14 40h28l11 100h-50z"/>
+<path fill="#d4573d" d="M-16 57h32l3 25h-38zm-5 48h42l3 23h-48z"/>
+<path fill="#1b4743" opacity=".25" d="M5 40h9l11 100H6z"/>
+<path fill="#183f40" d="M-21 34h42v7h-42zM-15 12h30v22h-30zM-4 90h8v10h-8zM-4 46h8v8h-8z"/>
+<path fill="#ffe397" d="M-11 15h22v16h-22z"/>
+<path fill="#b94330" d="M-20 13L0-2 20 13Z"/>
+<path stroke="#153c38" stroke-width="2" d="M0-9V0M0 14v18M-20 35V26h40v9"/>
+<path fill="#fff5da" d="M22 116h50v24H22z"/><path fill="#b84a34" d="M17 117l11-15h38l12 15z"/><path fill="#234641" d="M35 123h10v17H35zm20 0h8v9h-8z"/>
+</g>
+<path fill="#295d56" d="M700 187L619 212 501 225 475 238 419 253 560 262 700 247"/>
+<g fill="#174941"><use href="#pine" transform="translate(648 126) scale(1.3)"/><use href="#pine" x="616" y="152"/><use href="#pine" transform="translate(688 80) scale(2)"/></g>
+<path fill="#387763" d="M700 212Q566 218 505 279L402 327 360 350H700"/>
+<path fill="#163f3a" d="M700 249L612 269 550 318 440 350H700"/>
+<g fill="#123d37"><use href="#pine" transform="translate(619 197) scale(1.55)"/><use href="#pine" transform="translate(671 134) scale(2.6)"/><use href="#pine" x="575" y="243"/><use href="#pine" x="550" y="266"/></g>
+<path fill="#256055" d="M0 249L206 257 275 290 332 309 393 350H0"/>
+<g fill="#21544b"><use href="#pine" x="270" y="226"/><use href="#pine" transform="translate(225 167) scale(1.7)"/><use href="#pine" x="307" y="250"/></g>
+<path stroke="#244d46" stroke-linecap="round" stroke-width="2.6" fill="none" d="M341 66q10-2 15 7 3-10 14-13m26 32q7-2 11 5 4-8 11-8m40-40q7-1 10 5 2-7 11-9"/>
+<path fill="url(#fade)" d="M0 0h700v350H0z"/>
+</svg>
+<h1>Bli tryggare<br>på nätet</h1>
+<p>Skydda dina konton, din mobil och dina uppgifter med enkla guider, steg för steg.</p>
+<button class="primary" id="start"></button>
+</section>
+<section class="progress" aria-live="polite"><div class="row"><strong>Dina framsteg</strong><small id="count"></small></div><div class="track"><div id="bar"></div></div></section>
+<div class="row"><h2>Säkerhetsguider</h2><select aria-label="Filtrera guider" id="filter"><option>Alla guider</option><option>Ej påbörjade</option><option>Påbörjade</option><option>Klara</option></select></div>
+<div class="grid" id="cards"></div>
+<footer><span id="save">Dina framsteg sparas bara i den här webbläsaren.</span><button onclick="sources()">Om Nättrygg och källor ↗</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button id="close" aria-label="Stäng" onclick="modal.close()">×</button></div><div id="content"></div></dialog>
+<script>
+const guides=[
+['Lösenord och konton','Skapa unika lösenord och skydda din inloggning.',12,'#dcf3e7','#17644e','M6 10V7a6 6 0 0 1 12 0v3M4 10h16v12H4zM12 15v3',
+'Börja med mejlen|Din e-post kan återställa andra konton. Öppna säkerhetsinställningarna och kontrollera att telefonnummer och reservadress är dina.',
+'Välj en lösenordshanterare|Använd till exempel den inbyggda i din enhet. Skydda valvet med en lång, unik lösenfras om det krävs och se över hur du återfår åtkomsten.',
+'Byt återanvända lösenord|Låt hanteraren skapa ett långt slumpmässigt lösenord för varje tjänst. Börja med mejl, molnlagring och sociala medier. Välj en passkey där det erbjuds.',
+'Slå på tvåstegsverifiering|Gå till Säkerhet i varje viktigt konto. Välj helst en säkerhetsnyckel eller autentiseringsapp. Följ anvisningarna och prova att logga in innan du stänger din gamla session.',
+'Spara reservkoder|Förvara koderna på en säker plats som du kommer åt även utan mobilen. Dela dem aldrig med någon som kontaktar dig.'],
+['Nätfiske och bedrägerier','Känn igen falska mejl, sms och samtal innan du agerar.',6,'#ffe9d9','#a54526','M2 5h20v14H2zM2 6l10 8L22 6',
+'Känn igen tidspress|Ett sms om ett stoppat paket kräver en liten avgift direkt. Stanna upp. Även ett känt nummer eller ett tidigare sms-flöde kan vilseleda.',
+'Ta en egen väg|Öppna transportörens app eller skriv in den kända adressen själv. Undvik oväntade länkar, QR-koder och bilagor.',
+'Kontrollera vem som ber om pengar|Lägg på och ring upp via ett nummer du redan har. Gör det även om rösten låter som en anhörig. Installera aldrig fjärrstyrning på uppmaning av en okänd uppringare.',
+'Rapportera försöket|Använd funktionen för nätfiske i mejlappen. Har du lämnat uppgifter eller pengar, öppna Akut hjälp direkt.'],
+['Mobil och dator','Håll dina enheter uppdaterade och lås ute obehöriga.',10,'#e1ebff','#385e9a','M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M10 18h4M10 5h4',
+'Aktivera uppdateringar|Sök efter uppdatering i inställningarna. Installera väntande säkerhetsfixar, starta om och slå på automatiska uppdateringar för system, appar och webbläsare.',
+'Lås skärmen|Välj en svårgissad kod och kort tid till automatiskt lås. Dölj innehållet i notiser på låsskärmen.',
+'Kontrollera skyddet|Öppna datorns säkerhetsinställningar. Kontrollera brandvägg och skydd mot skadlig kod. Aktivera enhetskryptering om det stöds och spara återställningsnyckeln säkert separat.',
+'Förbered för en förlust|Aktivera enhetens sökfunktion. Kontrollera från en annan betrodd enhet att du hittar funktionen för fjärrlåsning.'],
+['BankID och betalningar','Kontrollera vad du skriver under och vem som får pengarna.',5,'#eee7ff','#654290','M2 5h20v14H2zM2 10h20M6 15h4',
+'Starta ärendet själv|Använd aldrig BankID för att någon ringer och ber dig. Avsluta kontakten och öppna bankens app själv.',
+'Läs hela texten|Kontrollera vem du identifierar dig hos och om du skriver under ett avtal. Avbryt om texten avviker. Ange säkerhetskoden enbart i BankID-appen.',
+'Kontrollera betalningen|Jämför mottagarnamn och belopp i Swish eller banken före godkännande. Du behöver inte signera en betalning för att ta emot pengar via Swish.',
+'Förbered en spärr|Spara bankens spärrnummer från bankens egen webbplats. Kontrollera beloppsgränser och aktivera köpnotiser där det går.'],
+['Integritet och sociala medier','Bestäm vem som ser dina bilder, inlägg och din plats.',8,'#ffefcc','#946016','M1 12Q12-5 23 12Q12 29 1 12M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+'Se din offentliga profil|Granska hur profilen ser ut för en främling. Begränsa äldre inlägg och dölj adress, telefonnummer och födelsedatum.',
+'Gå igenom appbehörigheter|Under Integritet, kontrollera kamera, mikrofon, kontakter och plats. Ge bara åtkomst när funktionen behövs.',
+'Begränsa delning|Kontrollera vem som kan kontakta och tagga dig. Ta bort offentlig åtkomst till privata album och gamla delningslänkar. Be om lov innan du delar andras bilder.',
+'Hantera hot|Spara användarnamn, länkar och meddelanden som bevis. Blockera och rapportera kontot. Ta stöd av en betrodd person. Vid omedelbar fara, ring 112.'],
+['Säkerhetskopiering','Se till att foton och viktiga dokument går att få tillbaka.',15,'#daf1f6','#23657a','M7 19H6a5 5 0 0 1-1-10 7 7 0 0 1 14 1 4.5 4.5 0 0 1-1 9h-1M12 22V11m-4 4 4-4 4 4',
+'Välj vad du vill rädda|Kontrollera var bilder, dokument och kontakter finns. Ta med mappar som inte automatiskt sparas i molnet.',
+'Ställ in automatisk kopiering|Välj en säkerhetskopiering med versionshistorik. Vanlig synkronisering kan sprida en radering till alla enheter.',
+'Skapa en separat kopia|Kopiera viktiga filer till en krypterad extern disk. Mata ut och koppla bort den efteråt. Förvara den säkert på annan plats.',
+'Testa återställning|Återställ en fil till en ny mapp och öppna den. Lägg in en återkommande påminnelse för att kontrollera senaste kopian.'],
+['Wifi och hemnätverk','Säkra routern och välj rätt nätverk när du är på språng.',10,'#dcf3e7','#17644e','M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-3 8 0M12 20v.2',
+'Uppdatera routern|Öppna operatörens app eller följ routerns manual. Installera senaste programvaran och byt administratörens standardlösenord.',
+'Skydda ditt wifi|Välj WPA3 eller WPA2 med AES och ett långt unikt nätverkslösenord. Stäng av WPS och fjärradministration om de inte behövs.',
+'Granska anslutna enheter|Jämför listan med dina egna prylar. Uppdatera smarta enheter och använd ett isolerat gästnät för besökare.',
+'Välj nät med omsorg|Stäng av automatisk anslutning till öppna nät. Använd mobildata om du är osäker och gå aldrig förbi certifikatvarningar.'],
+['Surf och näthandel','Granska webbutiker, tillägg och nedladdningar.',7,'#ffe9d9','#a54526','M3 3h3l3 13h10l3-10H7M10 20v1M18 20v1',
+'Granska adressen|Läs domännamnet noga. En krypterad anslutning med https kan också finnas på en falsk webbplats.',
+'Kontrollera butiken|Sök efter oberoende omdömen, kontaktvägar och returvillkor. Avstå vid orimliga priser eller krav på att flytta betalningen utanför plattformen.',
+'Rensa tillägg|Öppna webbläsarens meny för tillägg. Ta bort det du inte använder och granska vilka som kan läsa allt du gör på webben.',
+'Hämta från rätt källa|Använd officiella appbutiker eller utgivarens webbplats. Stäng popupfönster som uppmanar dig att installera en uppdatering.'],
+['Kontroll och återhämtning','Upptäck intrång och gör en plan om du förlorar åtkomst.',8,'#e1ebff','#385e9a','M21 12a9 9 0 1 1-4-7l4 4M21 3v6h-6M8 12l3 3 5-6',
+'Granska inloggningar|Öppna säkerhetsmenyn för mejl och sociala konton. Logga ut okända enheter och byt lösenord från en betrodd enhet vid misstänkt intrång.',
+'Kontrollera kopplingar|Ta bort okända anslutna appar och granska regler för automatisk vidarebefordran i mejlen.',
+'Aktivera varningar|Slå på aviseringar om nya inloggningar. Om en varning kommer, öppna tjänsten själv för att kontrollera den.',
+'Planera nästa genomgång|Spara officiella kontaktvägar till bank och operatör. Boka en ny kontroll i kalendern om tre månader och efter byte av telefon.']
+]
+const $=id=>document.getElementById(id)
+const key='nattrygg-v1', steps=i=>guides[i].slice(6)
+const ids=guides.flatMap((g,i)=>steps(i).map((_,j)=>i+'-'+j))
+let done=new Set()
+function unavailable(){$('save').textContent='Lagring är avstängd. Framstegen gäller bara tills sidan laddas om.'}
+try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(x=>ids.includes(x)))}catch{unavailable()}
+function icon(d){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
+const arrow=icon('M4 12h16m-6-6 6 6-6 6')
+function render(){
+ const pct=Math.round(done.size/ids.length*100)
+ $('count').textContent=done.size+' av '+ids.length+' steg klara · '+pct+' %'
+ $('bar').style.width=pct+'%'
+ const next=ids.find(x=>!done.has(x))
+ $('start').innerHTML=(next?done.size?'Fortsätt guiden':'Kom igång':'Gör kunskapstestet')+arrow
+ $('start').onclick=()=>next?guide(Number(next.split('-')[0])):quiz(0,0)
+ $('cards').innerHTML=guides.map(([title,desc,min,bg,color,path],i)=>{
+ const n=steps(i).length,k=steps(i).filter((_,j)=>done.has(i+'-'+j)).length
+ const state=k===n?3:k?2:1
+ if($('filter').selectedIndex&&$('filter').selectedIndex!==state)return ''
+ return `<button class="card" onclick="guide(${i})"><span class="row"><span class="icon" style="background:${bg};color:${color}">${icon(path)}</span>${arrow}</span><h3>${title}</h3><p>${desc}</p><span class="meta">${icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2')} ca ${min} min<b>${k===n?'✓ Klar':k+' av '+n+' steg'}</b></span></button>`
+ }).join('')||'<p>Inga guider i den här kategorin.</p>'
+}
+$('filter').onchange=render
+function show(title,html){
+ $('heading').textContent=title
+ $('content').innerHTML=html
+ if(!$('modal').open)$('modal').showModal()
+ $('close').focus()
+ $('modal').scrollTop=0
+}
+function rows(i){
+ return steps(i).map((line,j)=>{
+ const [name,how]=line.split('|'),id=i+'-'+j
+ return `<label><input type="checkbox" value="${id}" ${done.has(id)?'checked':''}><span><b>${name}</b><small>${how}</small></span></label>`
+ }).join('')
+}
+$('content').onchange=e=>{
+ const id=e.target.value
+ if(!ids.includes(id))return
+ e.target.checked?done.add(id):done.delete(id)
+ try{localStorage.setItem(key,JSON.stringify([...done]))}catch{unavailable()}
+ render()
+ document.querySelectorAll('summary span').forEach((el,i)=>el.textContent=score(i))
+}
+function guide(i){
+ show(guides[i][0],'<p>Markera varje steg när du har gjort det.</p>'+rows(i)+'<div class="row">'+(i?'<button onclick="guide('+(i-1)+')">Tillbaka</button>':'')+(i<guides.length-1?'<button class="primary" onclick="guide('+(i+1)+')">Nästa guide '+arrow+'</button>':'<button class="primary" onclick="checklist()">Se checklistan</button>')+'</div>')
+}
+function score(i){return steps(i).filter((_,j)=>done.has(i+'-'+j)).length+'/'+steps(i).length}
+function checklist(){
+ show('Min checklista','<p>Öppna ett område för att se och bocka av stegen.</p>'+guides.map((g,i)=>'<details><summary>'+g[0]+' · <span>'+score(i)+'</span></summary>'+rows(i)+'</details>').join('')+'<button onclick="resetAsk()">Nollställ framsteg</button>')
+}
+function resetAsk(){show('Nollställa checklistan?','<p>Alla markeringar i den här webbläsaren försvinner.</p><div class="row"><button onclick="checklist()">Avbryt</button><button class="primary" onclick="resetAll()">Nollställ</button></div>')}
+function resetAll(){done.clear();try{localStorage.removeItem(key)}catch{unavailable()};$('filter').selectedIndex=0;render();checklist()}
+function help(){show('Akut hjälp',`<p>Ring <b>112</b> vid pågående brott eller akut fara i Sverige.</p>
+<h3>Pengar, kort eller BankID</h3><p>Avsluta kontakten. Ring banken direkt via numret på kortet eller bankens egen webbplats. Be banken stoppa betalningar och spärra berörda kort eller BankID.</p>
+<h3>Du har lämnat ut ett lösenord</h3><p>Byt det från en betrodd enhet på alla konton där det används. Börja med mejlen. Logga ut andra sessioner, granska återställningsuppgifter och vidarebefordran, aktivera tvåstegsverifiering och varna kontakter. Använd tjänstens kontoåterställning om du är utelåst.</p>
+<h3>Du har öppnat en misstänkt länk</h3><p>Stäng sidan. Starta inga nedladdningar. Om du installerat något eller gett fjärråtkomst, koppla bort enheten från nätet och kontakta betrodd IT-support från en annan enhet. Kontakta arbetsgivaren direkt för en jobbenhet.</p>
+<h3>Mobilen är borta</h3><p>Fjärrlås den från en annan enhet. Spärra BankID via banken och SIM-kortet via operatören. Granska aktiva inloggningar.</p>
+<h3>Spara bevis och anmäl</h3><p>Spara meddelanden, tidpunkter och kvitton. Ring Polisen på <b>114 14</b> i Sverige för en anmälan när läget inte är akut.</p>`)}
+const questions=[
+['Banken ringer och ber dig stoppa ett köp med BankID. Vad gör du?','Jag signerar om numret ser rätt ut','Jag lägger på och ringer banken själv',1,'Nummer kan förfalskas. Använd bankens officiella kontaktväg.'],
+['En butik har läckt ett lösenord som du använder på fler ställen. Vad gör du?','Byter det överallt där det används','Byter bara hos butiken',0,'Använd ett unikt lösenord per konto för att begränsa skadan.'],
+['Ett sms kräver en extra fraktavgift. Hur kontrollerar du kravet?','Öppnar länken i privat läge','Öppnar fraktbolagets app själv',1,'Privat läge skyddar inte mot en falsk webbplats.'],
+['Du får en inloggningsförfrågan som du inte startat. Vad gör du?','Nekar och granskar kontot direkt i tjänsten','Godkänner för att se vad som händer',0,'Ett godkännande kan släppa in någon annan. Kontrollera sessioner och byt lösenord vid misstanke.'],
+['Hur vet du att en säkerhetskopia fungerar?','Jag ser en mapp med rätt namn','Jag återställer och öppnar en provfil',1,'En provåterställning visar att filen går att läsa.'],
+['En okänd butik använder https. Vad betyder det?','Anslutningen är krypterad','Butiken är garanterat seriös',0,'Även bedragare kan ha krypterade webbplatser. Kontrollera butiken separat.']]
+function quiz(i,n){
+ if(i===questions.length)return show('Du fick '+n+' av '+i+' rätt','<p>Gå gärna igenom guiderna igen när du byter enhet eller skapar nya konton.</p><button class="primary" onclick="quiz(0,0)">Gör om testet</button><button onclick="checklist()">Min checklista</button>')
+ const q=questions[i]
+ show('Fråga '+(i+1)+' av '+questions.length,'<h3>'+q[0]+'</h3><button class="answer">'+q[1]+'</button><button class="answer">'+q[2]+'</button><div id="result" aria-live="polite"></div>')
+ const answers=document.querySelectorAll('.answer')
+ answers.forEach((b,j)=>b.onclick=()=>{
+ answers.forEach(x=>x.disabled=true)
+ answers[q[3]].classList.add('good')
+ const ok=j===q[3]
+ if(!ok)b.classList.add('bad')
+ $('result').innerHTML='<p><b>'+(ok?'Rätt! ':'Rätt svar är ”'+q[q[3]+1]+'”. ' )+'</b>'+q[4]+'</p><button class="primary" id="nextQ">'+(i===questions.length-1?'Visa resultat':'Nästa fråga')+'</button>'
+ $('nextQ').onclick=()=>quiz(i+1,n+Number(ok))
+ $('nextQ').focus()
+ })
+}
+function sources(){show('Om Nättrygg',`<p>Guiderna är till för privatpersoner i Sverige. Tiderna är uppskattningar. Framstegen visar dina egna markeringar. Appen kontrollerar inte dina enheter och ber aldrig om koder eller lösenord.</p><p>Markeringarna sparas lokalt i webbläsaren och försvinner om du rensar webbplatsens data.</p><h3>Källor och vidare läsning</h3>
+<p><a href="https://polisen.se/utsatt-for-brott/polisanmalan/bedragerier/bedragerier/telefonbedrageri">Polisen – telefonbedrägerier</a></p>
+<p><a href="https://support.bankid.com/en/security/security-tips">BankID – säkerhetstips (engelska)</a></p>
+<p><a href="https://rib.msb.se/filer/pdf/28741.pdf#page=16">MSB – informationssäkerhet (PDF)</a></p>
+<p><a href="https://www.cisa.gov/sites/default/files/2024-09/Secure-Our-World-4-Easy-Ways-Stay-Safe-Online-Tip-Sheet.pdf">CISA – fyra säkerhetsråd (PDF på engelska)</a></p>`)}
+render()
+</script>
+</html>
